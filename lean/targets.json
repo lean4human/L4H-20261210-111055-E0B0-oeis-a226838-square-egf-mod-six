@@ -24,6 +24,30 @@
           "value": "该问题要求对稀疏有理形式指数函数的全部阶乘归一化系数建立统一同余，同时证明其整性，并用覆盖任意次数的定理解释原文报告的有限检验结果。"
         }
       },
+      "review": {
+        "boundary_cases": "At degree zero H has coefficient zero, so A has constant coefficient one. The factorial normalization uses 0!=1 and the witness can be k=0.",
+        "correspondence": {
+          "conclusion": "There exists an integer k at each n such that the rational factorial-normalized coefficient equals 1+6k. This establishes integrality and the requested residue.",
+          "correspondence": "NAME determines H and A, EXAMPLE and PROG identify the factorial normalization, OFFSET fixes the index origin, and FORMULA fixes the residue, modulus, and all-index scope.",
+          "definitions": "The conditional coefficientwise finsum encodes the exact sum over positive square exponents with denominator m^m. A is the rational formal exponential substituted at H.",
+          "hypotheses": "The input is a formal indeterminate. Zero constant term and local finite support follow from the positive square powers. The target takes an arbitrary natural index.",
+          "reviewer": "site-review-XQD84jLqkDz7HUXFNyT60hcaGFrHvLqpAMjtzih7CFU",
+          "scope": "The target covers the entire conjecture and its request for an explanation. The finite verification is source context. Neighboring OEIS entries have separate sequence identifiers.",
+          "source_statement": "OEIS A226838 revision #14, FORMULA, conjectures residue one modulo six for every natural index of the EGF defined in NAME and illustrated in EXAMPLE."
+        },
+        "dependencies": "The frozen file imports Mathlib for rational power series, substitution, factorial, and coefficient extraction. The independent proof adapter imports the pinned TrureTuring theorem.",
+        "domains": "H and A lie in rational formal power series. Positive natural indices m define H, n ranges over natural numbers including zero, and each witness k lies in the integers.",
+        "evidence": {
+          "audit_sha256": "aca04b57f5daa2542b27a4b1c540a9e8df965abf7c7563fcda88921a9ac92362",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3617b949cc52affd15aaa043a9fc318e8e420d9086eb5c29b9bf012bea2b4216"
+        },
+        "nonvacuity": "The two series are explicitly defined and the natural index is unconditional. The constant term gives the concrete check a(0)=1.",
+        "preparer": "site-publication-8774b8484f37d57342e26ce1a1939c7fd643ebf0",
+        "reviewer": "site-review-XQD84jLqkDz7HUXFNyT60hcaGFrHvLqpAMjtzih7CFU",
+        "source_sha256": "fb0785796f1dde18fe63ca9f5a518d70b3ba822d74d137f004d0166cbee84709",
+        "target_digest": "f689dc0f710003d987421d7bed73416d4534a3a66e16961d667a7e2443a071a9"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "8774b8484f37d57342e26ce1a1939c7fd643ebf0",
         "sha256": "fb0785796f1dde18fe63ca9f5a518d70b3ba822d74d137f004d0166cbee84709"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f689dc0f710003d987421d7bed73416d4534a3a66e16961d667a7e2443a071a9"
     }
   }
