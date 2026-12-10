@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111055-E0B0-oeis-a226838-square-egf-mod-six",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the ring $\\mathbb Q[[x]]$ of rational formal power series, define\n$$H(x)=\\sum_{m\\ge 1}\\frac{x^{m^2}}{m^m},\\qquad A(x)=\\exp(H(x)).$$\nLet $a(n)=n![x^n]A(x)$ be the exponential generating function coefficients. Prove Hanna’s conjecture in OEIS A226838 that $a(n)$ is an integer congruent to $1$ modulo $6$ for every $n\\ge 0$. Precisely, prove that\n$$\\forall n\\in\\mathbb N,\\ \\exists k\\in\\mathbb Z,\\qquad n![x^n]A(x)=1+6k.$$",
+          "title": "Hanna’s square-exponent exponential generating function congruence modulo six (OEIS A226838)",
+          "value": "The problem asks for a uniform congruence for every factorial-normalized coefficient of a sparse rational formal exponential and for their integrality. It explains the source-reported finite agreement through a theorem covering all degrees."
+        },
+        "zh": {
+          "statement": "在有理数形式幂级数环 $\\mathbb Q[[x]]$ 中，定义\n$$H(x)=\\sum_{m\\ge 1}\\frac{x^{m^2}}{m^m},\\qquad A(x)=\\exp(H(x)).$$\n令 $a(n)=n![x^n]A(x)$ 为指数生成函数的系数。证明 Hanna 在 OEIS A226838 中提出的猜想：对每个 $n\\ge 0$，$a(n)$ 都是与 $1$ 模 $6$ 同余的整数。准确地说，证明\n$$\\forall n\\in\\mathbb N,\\ \\exists k\\in\\mathbb Z,\\qquad n![x^n]A(x)=1+6k.$$",
+          "title": "Hanna 的平方指数型指数生成函数模 6 猜想（OEIS A226838）",
+          "value": "该问题要求对稀疏有理形式指数函数的全部阶乘归一化系数建立统一同余，同时证明其整性，并用覆盖任意次数的定理解释原文报告的有限检验结果。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A226838, revision #14 (as identified in the fixed problem archive), FORMULA: “a(n) == 1 (mod 6) (conjecture - valid up to n=1024; if true for n>=0, why?).” NAME gives the EGF, OFFSET 0,5 fixes the starting index, and EXAMPLE displays its expansion.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is the author of OEIS A226838, dated June 19, 2013. The fixed archive identifies revision #14 as the source of the quoted conjecture. The entry reports agreement through n=1024. The fixed TrureTuring theorem D5.S1.Recurrence.Residue.HannaA226838Congruence.result proves the complete all-index assertion for the original rational formal exponential, including integrality. The first date of the conjecture wording is undetermined in the supplied evidence.",
+        "revision": "8774b8484f37d57342e26ce1a1939c7fd643ebf0",
+        "sha256": "fb0785796f1dde18fe63ca9f5a518d70b3ba822d74d137f004d0166cbee84709"
+      },
+      "state": "preparing",
+      "target_digest": "f689dc0f710003d987421d7bed73416d4534a3a66e16961d667a7e2443a071a9"
+    }
+  }
 }
