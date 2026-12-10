@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The m=0 term is omitted by the guard. Degree zero of H is zero, and m=1 contributes the monomial x with coefficient one.",
+      "clause": "formal-series",
+      "conclusion": "The resulting A is exactly the formal generating series in NAME. Its logarithmic terms agree with the example beginning x + x^4/2^2 + x^9/3^3.",
+      "definitions": "Each summand is the coefficient of the monomial of degree m squared with scalar one divided by m to the mth power in the rationals. A substitutes H into the rational formal exponential.",
+      "dependencies": "PowerSeries.mk, monomial, coeff, and the coefficientwise finsum construct H. The target forms A by applying PowerSeries.subst to PowerSeries.exp over the rationals.",
+      "hypotheses": "The guard 0 < m is the original lower limit m≥1. Positive square degrees force H to have zero constant coefficient, which permits formal substitution.",
+      "nonvacuity": "For any degree, only a positive m with m squared equal to that degree can contribute. The coefficientwise sum is locally finite, with a nonzero contribution at degree one.",
+      "quantifiers": "The inner summation runs over positive natural m. PowerSeries.mk defines every coefficient separately for an arbitrary degree n.",
+      "scope_and_credit": "This series is the one in Hanna’s OEIS NAME and EXAMPLE. The declaration fixes the defining data for the conjecture in that entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0, 0! is one and the constant coefficient of the formal exponential is one, agreeing with the first term in EXAMPLE.",
+      "clause": "egf-coefficient",
+      "conclusion": "The left side equals a(n) as represented by the denominators n! in EXAMPLE and by factorial times polcoeff in the original PROG.",
+      "definitions": "Lean multiplies the ordinary degree n coefficient of A by the rational cast of n factorial, exactly the map from the power series expansion to the EGF sequence.",
+      "dependencies": "Nat.factorial, its cast into the rationals, and PowerSeries.coeff suffice once A has been defined in the target.",
+      "hypotheses": "The calculation takes place in the rationals. Coefficient integrality is supplied by the proposition’s integer witness and is absent from its antecedents.",
+      "nonvacuity": "The factorial and ordinary coefficient are defined at every natural index, so the normalized coefficient is defined on the entire stated range.",
+      "quantifiers": "The coefficient expression is formed at the same arbitrary natural index n that the enclosing Lean proposition quantifies.",
+      "scope_and_credit": "Factorial normalization comes directly from the original sequence specification. Hanna’s listed EGF coefficients are the quantities under review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural index starts at zero as in OFFSET 0,5 and FORMULA. At zero, a(0)=1 realizes k=0 and satisfies the same equality.",
+      "clause": "all-index-mod-six",
+      "conclusion": "An integer witness for this equality gives an integral value with residue one modulo six. Conversely any integral value of residue one has such a witness.",
+      "definitions": "The equality is over the rationals. The integer k is cast into that field, so the right side represents the integer 1+6k exactly.",
+      "dependencies": "The proposition uses the frozen A and the standard integer-to-rational cast. The pinned theorem result supplies this same statement for every n.",
+      "hypotheses": "The universal claim has no cutoff and assumes no integrality. The value n=1024 is a finite verification limit reported by the original entry.",
+      "nonvacuity": "The domain contains zero and all successor indices. There is no premise restricting which coefficient must admit an integer witness.",
+      "quantifiers": "Lean has forall n in the natural numbers followed by exists k in the integers, allowing the integer witness to depend on n.",
+      "scope_and_credit": "Hanna is credited for the original OEIS conjecture, and TrureTuring for the subsequent exact formal proof. The frozen proposition has the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3617b949cc52affd15aaa043a9fc318e8e420d9086eb5c29b9bf012bea2b4216",
+  "repository": "lean4human/L4H-20261210-111055-E0B0-oeis-a226838-square-egf-mod-six",
+  "reviewer_operation": "site-review-XQD84jLqkDz7HUXFNyT60hcaGFrHvLqpAMjtzih7CFU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete fixed OEIS A226838 entry. NAME defines the exponential of the positive-square series, OFFSET starts the sequence at zero, and EXAMPLE and PROG identify the factorial-normalized coefficients. FORMULA contains one all-index conjecture. The words asking why the congruence holds ask for its proof, and n=1024 records only the reported finite check. COMMENTS states an alternative EGF expression and an evaluation. CROSSREFS points to separately numbered sequences. The frozen target includes both definitions and the full assertion without an added hypothesis.",
+  "source_digest": "fb0785796f1dde18fe63ca9f5a518d70b3ba822d74d137f004d0166cbee84709",
+  "target_id": "proposition"
+}

@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$H(x)=\\sum_{m\\ge 1}\\frac{x^{m^2}}{m^m},\\qquad A(x)=\\exp(H(x)).$$",
+      "id": "formal-series",
+      "lean_fragment": "noncomputable def hannaA226838H : PowerSeries ℚ := PowerSeries.mk fun n =>\n  ∑ᶠ m : ℕ, if 0 < m then\n    coeff n (monomial (m ^ 2) (1 / (m : ℚ) ^ m)) else 0\n\n/-- The formal exponential in OEIS A226838. -/\nnoncomputable def hannaA226838A : PowerSeries ℚ :=\n  (PowerSeries.exp ℚ).subst hannaA226838H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)=n![x^n]A(x)$ be the exponential generating function coefficients.",
+      "id": "egf-coefficient",
+      "lean_fragment": "(n.factorial : ℚ) * coeff n hannaA226838A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\forall n\\in\\mathbb N,\\ \\exists k\\in\\mathbb Z,\\qquad n![x^n]A(x)=1+6k.$$",
+      "id": "all-index-mod-six",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ k : ℤ,\n    (n.factorial : ℚ) * coeff n hannaA226838A = 1 + 6 * (k : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8774b8484f37d57342e26ce1a1939c7fd643ebf0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives an integer residue witness for the original factorial-normalized rational coefficient at every index, including zero.",
+      "credit": "Paul D. Hanna is credited for OEIS A226838 and the original conjecture. The fixed TrureTuring result is credited for the subsequent formal proof.",
+      "motivation": "Hanna reports agreement through n=1024 and asks why the congruence holds for all natural indices of this square-exponent exponential generating function.",
+      "statement": "In the ring $\\mathbb Q[[x]]$ of rational formal power series, define\n$$H(x)=\\sum_{m\\ge 1}\\frac{x^{m^2}}{m^m},\\qquad A(x)=\\exp(H(x)).$$\nLet $a(n)=n![x^n]A(x)$ be the exponential generating function coefficients. Prove Hanna’s conjecture in OEIS A226838 that $a(n)$ is an integer congruent to $1$ modulo $6$ for every $n\\ge 0$. Precisely, prove that\n$$\\forall n\\in\\mathbb N,\\ \\exists k\\in\\mathbb Z,\\qquad n![x^n]A(x)=1+6k.$$",
+      "title": "Hanna’s square-exponent exponential generating function congruence modulo six (OEIS A226838)"
+    },
+    "zh": {
+      "contribution": "冻结命题对原有理形式幂级数经阶乘归一化的每个系数给出整数见证，证明其整性及模六余一，范围含零。",
+      "credit": "Paul D. Hanna 是 OEIS A226838 条目及其中猜想的署名作者。随后覆盖原题全部范围的形式化证明归于固定版本的 TrureTuring 定理。",
+      "motivation": "Hanna 报告有限核验至 n=1024，并询问这一平方指数型指数生成函数的系数为何对所有自然数下标均满足模六同余。",
+      "statement": "在有理数形式幂级数环 $\\mathbb Q[[x]]$ 中，定义\n$$H(x)=\\sum_{m\\ge 1}\\frac{x^{m^2}}{m^m},\\qquad A(x)=\\exp(H(x)).$$\n令 $a(n)=n![x^n]A(x)$ 为指数生成函数的系数。证明 Hanna 在 OEIS A226838 中提出的猜想：对每个 $n\\ge 0$，$a(n)$ 都是与 $1$ 模 $6$ 同余的整数。准确地说，证明\n$$\\forall n\\in\\mathbb N,\\ \\exists k\\in\\mathbb Z,\\qquad n![x^n]A(x)=1+6k.$$",
+      "title": "Hanna 的平方指数型指数生成函数模 6 猜想（OEIS A226838）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111055-E0B0-oeis-a226838-square-egf-mod-six",
+  "review_scope": {
+    "boundary_cases": "At degree zero H has coefficient zero, so A has constant coefficient one. The factorial normalization uses 0!=1 and the witness can be k=0.",
+    "correspondence": {
+      "conclusion": "There exists an integer k at each n such that the rational factorial-normalized coefficient equals 1+6k. This establishes integrality and the requested residue.",
+      "correspondence": "NAME determines H and A, EXAMPLE and PROG identify the factorial normalization, OFFSET fixes the index origin, and FORMULA fixes the residue, modulus, and all-index scope.",
+      "definitions": "The conditional coefficientwise finsum encodes the exact sum over positive square exponents with denominator m^m. A is the rational formal exponential substituted at H.",
+      "hypotheses": "The input is a formal indeterminate. Zero constant term and local finite support follow from the positive square powers. The target takes an arbitrary natural index.",
+      "reviewer": "site-review-XQD84jLqkDz7HUXFNyT60hcaGFrHvLqpAMjtzih7CFU",
+      "scope": "The target covers the entire conjecture and its request for an explanation. The finite verification is source context. Neighboring OEIS entries have separate sequence identifiers.",
+      "source_statement": "OEIS A226838 revision #14, FORMULA, conjectures residue one modulo six for every natural index of the EGF defined in NAME and illustrated in EXAMPLE."
+    },
+    "dependencies": "The frozen file imports Mathlib for rational power series, substitution, factorial, and coefficient extraction. The independent proof adapter imports the pinned TrureTuring theorem.",
+    "domains": "H and A lie in rational formal power series. Positive natural indices m define H, n ranges over natural numbers including zero, and each witness k lies in the integers.",
+    "nonvacuity": "The two series are explicitly defined and the natural index is unconditional. The constant term gives the concrete check a(0)=1.",
+    "preparer": "site-publication-8774b8484f37d57342e26ce1a1939c7fd643ebf0",
+    "reviewer": "site-review-XQD84jLqkDz7HUXFNyT60hcaGFrHvLqpAMjtzih7CFU",
+    "source_sha256": "fb0785796f1dde18fe63ca9f5a518d70b3ba822d74d137f004d0166cbee84709",
+    "target_digest": "f689dc0f710003d987421d7bed73416d4534a3a66e16961d667a7e2443a071a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A226838, revision #14 (as identified in the fixed problem archive), FORMULA: “a(n) == 1 (mod 6) (conjecture - valid up to n=1024; if true for n>=0, why?).” NAME gives the EGF, OFFSET 0,5 fixes the starting index, and EXAMPLE displays its expansion.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is the author of OEIS A226838, dated June 19, 2013. The fixed archive identifies revision #14 as the source of the quoted conjecture. The entry reports agreement through n=1024. The fixed TrureTuring theorem D5.S1.Recurrence.Residue.HannaA226838Congruence.result proves the complete all-index assertion for the original rational formal exponential, including integrality. The first date of the conjecture wording is undetermined in the supplied evidence.",
+    "revision": "8774b8484f37d57342e26ce1a1939c7fd643ebf0",
+    "sha256": "fb0785796f1dde18fe63ca9f5a518d70b3ba822d74d137f004d0166cbee84709"
+  },
+  "source_digest": "fb0785796f1dde18fe63ca9f5a518d70b3ba822d74d137f004d0166cbee84709",
+  "sources": {
+    "README.md": {
+      "sha256": "fb0785796f1dde18fe63ca9f5a518d70b3ba822d74d137f004d0166cbee84709"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries Finset\n\n/-- The inner formal series of OEIS A226838. -/\nnoncomputable def hannaA226838H : PowerSeries ℚ := PowerSeries.mk fun n =>\n  ∑ᶠ m : ℕ, if 0 < m then\n    coeff n (monomial (m ^ 2) (1 / (m : ℚ) ^ m)) else 0\n\n/-- The formal exponential in OEIS A226838. -/\nnoncomputable def hannaA226838A : PowerSeries ℚ :=\n  (PowerSeries.exp ℚ).subst hannaA226838H\n\n/-- The congruence for every normalized coefficient, with an integer witness. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ k : ℤ,\n    (n.factorial : ℚ) * coeff n hannaA226838A = 1 + 6 * (k : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "f689dc0f710003d987421d7bed73416d4534a3a66e16961d667a7e2443a071a9"
+  },
+  "target_id": "proposition"
+}
